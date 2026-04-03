@@ -1,14 +1,11 @@
 import Link from "next/link";
 import BookTrialButton from "@/components/BookTrialButton";
 
-const OLD = "https://kansaikarategoldcoast.com.au/wp-content/uploads/sites/27/2025/02";
-const OLD_43 = "https://kansaikarategoldcoast.com.au/wp-content/uploads/sites/43/2025/09";
-
-const HERO_IMG = `${OLD_43}/Michael-Hunt-In__subject_1___remove_the_parents_sitting_on_the_right_side_of_the_image_and_the_boxes_in_the_top_r.webp`;
-const BADGE_IMG = `${OLD}/KKA-Logo-Trans-background.png`;
-const DOJO_INTERIOR = `${OLD_43}/Michael-Hunt-Change_the_walls_in__subject_1__to_be_painted_white__Make_sure_to_keep_the_decorations_on_the_wall__-1.webp`;
-const KIDS_PHOTO = `${OLD}/Lillions2.webp`;
-const ADULTS_PHOTO = `${OLD}/adultgoogle6.webp`;
+const HERO_IMG = "/images/hero.jpg";
+const BADGE_IMG = "/images/logo.png";
+const DOJO_INTERIOR = "/images/dojo.jpg";
+const KIDS_PHOTO = "/images/little-lions.jpg";
+const ADULTS_PHOTO = "/images/adults2.jpg";
 
 const locations = [
   {
@@ -36,7 +33,7 @@ const programs = [
     name: "Cubs",
     age: "Ages 3–4",
     href: "/programs/cubs",
-    img: `${OLD}/cub1.webp`,
+    img: `/images/cubs.jpg`,
     description:
       "From listening skills to taking turns, our Cubs program teaches way more than physical skills. Your child will learn how to interact in a social setting, plus build valuable life lessons that will help them as they grow.",
   },
@@ -44,7 +41,7 @@ const programs = [
     name: "Little Lions",
     age: "Ages 5–7",
     href: "/programs/little-lions",
-    img: `${OLD}/Lillionsgoogle.webp`,
+    img: `/images/little-lions.jpg`,
     description:
       "There's nothing more satisfying than watching your 5–7 year old gain physical and social skills that you know will benefit them for life. Your little one will learn focus, self-confidence and discipline, while getting a full body work out.",
   },
@@ -52,7 +49,7 @@ const programs = [
     name: "Juniors",
     age: "Ages 8–12",
     href: "/programs/juniors",
-    img: `${OLD}/Juniors.webp`,
+    img: `/images/juniors.jpg`,
     description:
       "Martial Arts is one of the best possible activities for children. They'll build the mental and emotional skill sets necessary to conquer challenges like high school, university, and becoming a healthy, balanced adult.",
   },
@@ -60,7 +57,7 @@ const programs = [
     name: "Teen Karate",
     age: "Ages 13+",
     href: "/programs/teens",
-    img: `${OLD}/Teengoogle-1.webp`,
+    img: `/images/teens.jpg`,
     description:
       "Martial Arts is the perfect activity for teenagers — an outlet for their unique energy in a structured class designed and taught just for them. Build fitness, focus, and real self-defence skills.",
   },
@@ -68,7 +65,7 @@ const programs = [
     name: "Adult Karate",
     age: "",
     href: "/programs/adults",
-    img: `${OLD}/adultsgoogle4.webp`,
+    img: `/images/adults.jpg`,
     description:
       "Whether it's losing weight, building muscle, learning to defend yourself, or just having a blast, our Adult Martial Arts classes have exactly what you need — and a community you'll love.",
   },

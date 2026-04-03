@@ -1,7 +1,6 @@
 import ProgramPage from "@/components/ProgramPage";
 import type { Metadata } from "next";
 
-const OLD = "https://kansaikarategoldcoast.com.au/wp-content/uploads/sites/27/2025/02";
 
 export const metadata: Metadata = {
   title: "Cubs Program (Ages 3–4) | Kansai Karate Academy Brisbane",
@@ -24,7 +23,7 @@ export default function CubsPage() {
       <ProgramPage
       name="Cubs"
       slug="cubs"
-      heroImg={`${OLD}/cub1.webp`}
+      heroImg={"/images/cubs.jpg"}
       headline="Cubs Classes at Kansai Karate Academy set positive pathways for life!"
       subheadline="Our Cubs program for ages 3–4 teaches way more than physical skills! Your child will learn how to interact in a social setting, plus learn valuable life lessons."
       introText=""
@@ -57,9 +56,9 @@ export default function CubsPage() {
       ctaHeading="This could be the best thing you've ever done for your child."
       ctaText="Cubs classes at Kansai Karate Academy — Sumner Park and Springfield"
       secondaryImages={[
-        `${OLD}/cub1.webp`,
-        `${OLD}/cub1.webp`,
-        `${OLD}/cub1.webp`,
+        "/images/cubs.jpg",
+        "/images/cubs.jpg",
+        "/images/cubs.jpg",
       ]}
     />
     </>

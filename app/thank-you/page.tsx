@@ -1,7 +1,6 @@
 import Link from "next/link";
 
-const OLD_43 = "https://kansaikarategoldcoast.com.au/wp-content/uploads/sites/43/2025/09";
-const HERO_IMG = `${OLD_43}/Michael-Hunt-In__subject_1___remove_the_parents_sitting_on_the_right_side_of_the_image_and_the_boxes_in_the_top_r.webp`;
+const HERO_IMG = "/images/hero.jpg";
 
 export const metadata = {
   title: "You're In! | Kansai Karate Academy",

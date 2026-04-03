@@ -1,7 +1,6 @@
 import TimetablePage from "@/components/TimetablePage";
 import type { MoreInfoContent } from "@/components/TimetablePage";
 
-const OLD = "https://kansaikarategoldcoast.com.au/wp-content/uploads/sites/27/2025/02";
 const BOOKING_URL = "https://app.kihonsoft.au/book/1st-lesson-bookings";
 
 export const metadata = { title: "Adult Karate Class Timetable | Kansai Karate Academy Brisbane" };
@@ -34,7 +33,7 @@ const moreInfo: MoreInfoContent = {
       body: "Staying mentally sharp is often the difference between life and death in a self defence situation. The mental benefits of training regularly will spill over into your life outside of class — our students say they feel more aware and connected in their daily lives.",
     },
   ],
-  dividerPhoto: `${OLD}/adultsgoogle2.jpg`,
+  dividerPhoto: "/images/adults.jpg",
   classHeading: "What do members do in Adult Karate classes?",
   classIntro: "Most people know what the \"gym\" is like. There are sweaty machines and too many people. But what is Adult Karate like?",
   classItems: [
@@ -55,7 +54,7 @@ const moreInfo: MoreInfoContent = {
       body: "Members are often given challenges and drills to complete with partners, teams and groups. This creates an opportunity for you to learn from and support your fellow members as you all strive to be the best version of yourselves!",
     },
   ],
-  classPhoto: `${OLD}/ADULTS-3.jpg`,
+  classPhoto: "/images/adults2.jpg",
   faqs: [
     {
       q: "Can I try it before signing up?",
@@ -80,7 +79,7 @@ export default function AdultsTimetable() {
     <TimetablePage
       name="Adult Karate"
       slug="adults"
-      heroImg={`${OLD}/adultsgoogle4.webp`}
+      heroImg={"/images/adults.jpg"}
       headline="The best workout in Brisbane — for real people."
       subheadline="Book a FREE First Lesson and find out why our adults keep coming back."
       scheduleRows={[

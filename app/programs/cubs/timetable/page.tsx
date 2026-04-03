@@ -1,7 +1,6 @@
 import TimetablePage from "@/components/TimetablePage";
 import type { MoreInfoContent } from "@/components/TimetablePage";
 
-const OLD = "https://kansaikarategoldcoast.com.au/wp-content/uploads/sites/27/2025/02";
 const BOOKING_URL = "https://app.kihonsoft.au/book/1st-lesson-bookings";
 
 export const metadata = { title: "Cubs Class Timetable | Kansai Karate Academy Brisbane" };
@@ -22,7 +21,7 @@ const moreInfo: MoreInfoContent = {
       body: "Your child will be surrounded by positive leadership examples in class, and this matters! It can be difficult for young children to know how to choose positive actions when they're with peers. But if they're enrolled in Cubs, they'll learn firsthand how to be a positive example in their own lives!",
     },
   ],
-  dividerPhoto: `${OLD}/IMG_5205-scaled.jpg`,
+  dividerPhoto: "/images/hero.jpg",
   classHeading: "What do kids do in Cubs classes?",
   classIntro: "Most parents understand traditional sports. There will be practices, games, and you'll have to bring snacks at least once! But what is Cubs like?",
   classItems: [
@@ -43,7 +42,7 @@ const moreInfo: MoreInfoContent = {
       body: "Students are often given challenges and drills to complete with partners and larger teams. This creates an opportunity for them to learn to interact positively with other children, effectively communicate their ideas, and be pushed by their teams to do their absolute best.",
     },
   ],
-  classPhoto: `${OLD}/Cubs2.webp`,
+  classPhoto: "/images/cubs.jpg",
   faqs: [
     {
       q: "Can we try it before signing up?",
@@ -67,7 +66,7 @@ export default function CubsTimetable() {
     <TimetablePage
       name="Cubs"
       slug="cubs"
-      heroImg={`${OLD}/cub1.webp`}
+      heroImg={"/images/cubs.jpg"}
       headline="Unleash your child's inner superhero at Cubs!"
       subheadline="Cubs is for ages 3–4. Book a FREE First Lesson and see your little one shine."
       scheduleRows={[

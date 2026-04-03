@@ -1,7 +1,6 @@
 import ProgramPage from "@/components/ProgramPage";
 import type { Metadata } from "next";
 
-const OLD = "https://kansaikarategoldcoast.com.au/wp-content/uploads/sites/27/2025/02";
 
 export const metadata: Metadata = {
   title: "Juniors Program (Ages 8–12) | Kansai Karate Academy Brisbane",
@@ -24,7 +23,7 @@ export default function JuniorsPage() {
       <ProgramPage
       name="Juniors"
       slug="juniors"
-      heroImg={`${OLD}/Juniors.webp`}
+      heroImg={"/images/juniors.jpg"}
       headline="Kansai Karate Academy Junior Martial Arts Classes set positive pathways for life!"
       subheadline="Martial Arts is one of the best possible activities for children. They'll learn to defend themselves physically, but more importantly they'll build the mental and emotional skill sets necessary to conquer challenges."
       introText=""
@@ -57,9 +56,9 @@ export default function JuniorsPage() {
       ctaHeading="This could be the best thing you've ever done for your child."
       ctaText="Junior classes at Kansai Karate Academy — Sumner Park, Springfield and Moggill"
       secondaryImages={[
-        `${OLD}/Juniors.webp`,
-        `${OLD}/Juniors.webp`,
-        `${OLD}/Juniors.webp`,
+        "/images/juniors.jpg",
+        "/images/juniors.jpg",
+        "/images/juniors.jpg",
       ]}
     />
     </>

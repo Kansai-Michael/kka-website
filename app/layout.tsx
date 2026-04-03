@@ -48,7 +48,7 @@ const orgSchema = {
   },
   "foundingDate": "1993",
   "priceRange": "$$",
-  "image": "https://kansaikarategoldcoast.com.au/wp-content/uploads/sites/27/2025/02/KKA-Logo-Trans-background.png",
+  "image": "https://www.kansaikarate.com.au/images/logo.png",
   "sameAs": [
     "https://www.facebook.com/kansaikarateacademy",
     "https://www.instagram.com/kansaikarateacademy",

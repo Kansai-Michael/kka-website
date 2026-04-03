@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import BookTrialButton from "@/components/BookTrialButton";
 
-const OLD = "https://kansaikarategoldcoast.com.au/wp-content/uploads/sites/27/2025/02";
-const HERO_IMG = `${OLD}/Juniors.webp`;
-const BADGE_IMG = `${OLD}/KKA-Logo-Trans-background.png`;
+const HERO_IMG = "/images/juniors.jpg";
+const BADGE_IMG = "/images/logo.png";
 
 export const metadata: Metadata = {
   title: "Sumner Park Dojo | Kansai Karate Academy — Brisbane HQ",
