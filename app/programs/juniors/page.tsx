@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 
 
 export const metadata: Metadata = {
-  title: "Juniors Program (Ages 8–12) | Kansai Karate Academy Brisbane",
-  description: "Karate classes for 8–12 year olds at Kansai Karate Academy — Sumner Park, Springfield and Moggill. Juniors builds discipline, resilience, and technical karate skills in a structured, encouraging environment.",
+  title: "Juniors Program (Ages 7–12) | Kansai Karate Academy Brisbane",
+  description: "Karate classes for 7–12 year olds at Kansai Karate Academy — Sumner Park, Springfield and Moggill. Juniors builds discipline, resilience, and technical karate skills in a structured, encouraging environment.",
 };
 
 const breadcrumb = {
@@ -12,7 +12,7 @@ const breadcrumb = {
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kansaikarate.com.au" },
-    { "@type": "ListItem", "position": 2, "name": "Juniors Karate (Ages 8–12)", "item": "https://kansaikarate.com.au/programs/juniors" }
+    { "@type": "ListItem", "position": 2, "name": "Juniors Karate (Ages 7–12)", "item": "https://kansaikarate.com.au/programs/juniors" }
   ]
 };
 

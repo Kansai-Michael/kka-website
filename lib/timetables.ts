@@ -35,7 +35,7 @@ export const sumnerPark: LocationTimetable = {
   ],
   rows: [
     { class: "Cubs (3–4 yrs)", mon: "—", tue: "4:00–4:30pm", wed: "—", thu: "—", fri: "Extra Programs", sat: "8:15–8:45am" },
-    { class: "Little Lions (5–7 yrs)", mon: "4:00–4:45pm", tue: "—", wed: "4:00–4:45pm", thu: "4:00–4:45pm", fri: "Extra Programs", sat: "9:00–9:45am" },
+    { class: "Little Lions (5–6 yrs)", mon: "4:00–4:45pm", tue: "—", wed: "4:00–4:45pm", thu: "4:00–4:45pm", fri: "Extra Programs", sat: "9:00–9:45am" },
     { class: "Junior Beg/Nov (White–Orange)", mon: "5:00–5:45pm", tue: "4:45–5:30pm", wed: "5:00–5:45pm", thu: "4:45–5:30pm", fri: "Extra Programs", sat: "10:00–10:45am" },
     { class: "Junior Intermediate (Green–Blue)", mon: "6:00–6:45pm", tue: "5:30–6:15pm", wed: "5:00–5:45pm", thu: "5:30–6:15pm", fri: "Extra Programs", sat: "11:00–11:45am" },
     { class: "Junior Advanced (Purple–Black)", mon: "6:00–6:45pm", tue: "5:30–6:15pm", wed: "5:00–5:45pm", thu: "5:30–6:15pm", fri: "Extra Programs", sat: "11:00–11:45am" },
@@ -59,7 +59,7 @@ export const springfield: LocationTimetable = {
   ],
   rows: [
     { class: "Cubs (3–4 yrs)", mon: "—", tue: "4:30–5:00pm", wed: "—", thu: "—", sat: "8:00–8:30am" },
-    { class: "Little Lions (5–7 yrs)", mon: "4:30–5:15pm", tue: "—", wed: "4:30–5:15pm", thu: "4:30–5:15pm", sat: "8:45–9:30am" },
+    { class: "Little Lions (5–6 yrs)", mon: "4:30–5:15pm", tue: "—", wed: "4:30–5:15pm", thu: "4:30–5:15pm", sat: "8:45–9:30am" },
     { class: "Junior Beg/Nov (White–Orange)", mon: "5:30–6:15pm", tue: "5:15–6:00pm", wed: "5:30–6:15pm", thu: "5:30–6:15pm", sat: "9:45–10:30am" },
     { class: "Junior Intermediate (Green–Blue)", mon: "6:30–7:15pm", tue: "5:15–6:00pm", wed: "6:30–7:15pm", thu: "6:30–7:15pm", sat: "9:45–10:30am" },
     { class: "Junior Advanced (Purple–Black)", mon: "6:30–7:15pm", tue: "6:00–6:45pm", wed: "6:30–7:15pm", thu: "6:30–7:15pm", sat: "10:45–11:30am (Kata, Purple & above)" },
@@ -81,7 +81,7 @@ export const moggill: LocationTimetable = {
     { key: "wed", label: "Time", minWidth: "110px" },
   ],
   rows: [
-    { monClass: "Little Lions (5–7 yrs)", mon: "4:30–5:15pm", wedClass: "Little Lions (5–7 yrs)", wed: "5:00–5:45pm" },
+    { monClass: "Little Lions (5–6 yrs)", mon: "4:30–5:15pm", wedClass: "Little Lions (5–6 yrs)", wed: "5:00–5:45pm" },
     { monClass: "Juniors (White–Blue+2)", mon: "5:15–6:00pm", wedClass: "Juniors (White–Orange)", wed: "5:45–6:30pm" },
     { monClass: "Junior (Purple and above)", mon: "6:00–6:45pm", wedClass: "Juniors (Orange+2 and above)", wed: "6:30–7:15pm" },
     { monClass: "Adults", mon: "6:00–6:45pm", wedClass: "Adults (All belts)", wed: "7:15–8:00pm" },

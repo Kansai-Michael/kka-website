@@ -51,7 +51,7 @@ export default function MoggillPage() {
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-2xl font-bold mb-4">Programs at This Location</h2>
           <div className="flex flex-wrap justify-center gap-3 mb-4">
-            {["Little Lions (Ages 5–7)", "Juniors (Ages 8–12)", "Teens (Ages 13+)", "Adult Karate"].map((p) => (
+            {["Little Lions (Ages 5–6)", "Juniors (Ages 7–12)", "Teens (Ages 13+)", "Adult Karate"].map((p) => (
               <span key={p} className="bg-white/10 border border-white/20 rounded-full px-5 py-2 text-sm font-medium">
                 {p}
               </span>

@@ -39,15 +39,15 @@ const programs = [
   },
   {
     name: "Little Lions",
-    age: "Ages 5–7",
+    age: "Ages 5–6",
     href: "/programs/little-lions",
     img: `/images/little-lions.jpg`,
     description:
-      "There's nothing more satisfying than watching your 5–7 year old gain physical and social skills that you know will benefit them for life. Your little one will learn focus, self-confidence and discipline, while getting a full body work out.",
+      "There's nothing more satisfying than watching your 5–6 year old gain physical and social skills that you know will benefit them for life. Your little one will learn focus, self-confidence and discipline, while getting a full body work out.",
   },
   {
     name: "Juniors",
-    age: "Ages 8–12",
+    age: "Ages 7–12",
     href: "/programs/juniors",
     img: `/images/juniors.jpg`,
     description:

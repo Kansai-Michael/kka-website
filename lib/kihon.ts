@@ -85,8 +85,8 @@ export function programsAt(location: LocationKey): ProgramKey[] {
 
 export const PROGRAM_LABELS: Record<ProgramKey, string> = {
   cubs: "Cubs (Ages 3–4)",
-  "little-lions": "Little Lions (Ages 5–7)",
-  juniors: "Juniors (Ages 8–12)",
+  "little-lions": "Little Lions (Ages 5–6)",
+  juniors: "Juniors (Ages 7–12)",
   teens: "Teens Karate (Ages 13+)",
   adults: "Adult Karate",
 };

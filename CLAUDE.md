@@ -32,8 +32,8 @@
 ## Programs
 
 - Cubs (3–4 yrs) — Sumner Park, Springfield only
-- Little Lions (5–7 yrs) — all 3 locations
-- Juniors (8–12 yrs) — all 3 locations (3 levels: Beg/Nov, Intermediate, Advanced)
+- Little Lions (5–6 yrs) — all 3 locations
+- Juniors (7–12 yrs) — all 3 locations (3 levels: Beg/Nov, Intermediate, Advanced)
 - Teens (13+) — all 3 locations
 - Adults — all 3 locations (2 levels: Beg/Nov–Int, Advanced)
 
