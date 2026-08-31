@@ -1,47 +1,26 @@
 "use client";
 
 import { createContext, useContext, useState, useCallback } from "react";
+import {
+  KIHON_LOCATIONS,
+  PROGRAM_LABELS,
+  bookingUrl,
+  programsAt,
+  type LocationKey,
+  type ProgramKey,
+} from "@/lib/kihon";
 
-const locationCalendars: Record<string, { label: string; iframe: string }> = {
-  "sumner-park": {
-    label: "Sumner Park",
-    iframe: "KIHON_SUMNERPARK_CALENDAR_URL",
-  },
-  springfield: {
-    label: "Springfield",
-    iframe: "KIHON_SPRINGFIELD_CALENDAR_URL",
-  },
-  moggill: {
-    label: "Moggill",
-    iframe: "KIHON_MOGGILL_CALENDAR_URL",
-  },
-};
+// Which programs each dojo offers comes from the Kihon config, so the picker can
+// never offer something that isn't bookable (Moggill runs no Cubs class).
+const programsByLocation: Record<string, { key: ProgramKey; label: string }[]> =
+  Object.fromEntries(
+    (Object.keys(KIHON_LOCATIONS) as LocationKey[]).map((loc) => [
+      loc,
+      programsAt(loc).map((key) => ({ key, label: PROGRAM_LABELS[key] })),
+    ])
+  );
 
-// Cubs not available at Moggill
-const programsByLocation: Record<string, { key: string; label: string }[]> = {
-  "sumner-park": [
-    { key: "cubs", label: "Cubs (Ages 3–4)" },
-    { key: "little-lions", label: "Little Lions (Ages 5–7)" },
-    { key: "juniors", label: "Juniors (Ages 8–12)" },
-    { key: "teens", label: "Teens Karate (Ages 13+)" },
-    { key: "adults", label: "Adult Karate" },
-  ],
-  springfield: [
-    { key: "cubs", label: "Cubs (Ages 3–4)" },
-    { key: "little-lions", label: "Little Lions (Ages 5–7)" },
-    { key: "juniors", label: "Juniors (Ages 8–12)" },
-    { key: "teens", label: "Teens Karate (Ages 13+)" },
-    { key: "adults", label: "Adult Karate" },
-  ],
-  moggill: [
-    { key: "little-lions", label: "Little Lions (Ages 5–7)" },
-    { key: "juniors", label: "Juniors (Ages 8–12)" },
-    { key: "teens", label: "Teens Karate (Ages 13+)" },
-    { key: "adults", label: "Adult Karate" },
-  ],
-};
-
-const locationKeys = Object.keys(locationCalendars);
+const locationKeys = Object.keys(KIHON_LOCATIONS) as LocationKey[];
 
 interface ContactModalContextType {
   openModal: (program?: string) => void;
@@ -73,8 +52,17 @@ export function ContactModalProvider({ children }: { children: React.ReactNode }
   }, []);
 
   const availablePrograms = selectedLocation ? programsByLocation[selectedLocation] : [];
-  const showCalendar = selectedLocation && selectedProgram;
-  const calendarUrl = selectedLocation ? locationCalendars[selectedLocation].iframe : "";
+
+  // A program page can pre-select a program before a location is known. If that
+  // program isn't offered at the dojo they then pick (Cubs at Moggill), fall back
+  // to the program picker rather than deep-linking to something unbookable.
+  const programIsAvailable = availablePrograms.some((p) => p.key === selectedProgram);
+  const showCalendar = Boolean(selectedLocation && selectedProgram && programIsAvailable);
+
+  // Deep-link to the chosen program's class times rather than the generic picker.
+  const calendarUrl = showCalendar
+    ? bookingUrl(selectedLocation as LocationKey, selectedProgram as ProgramKey)
+    : "";
 
   return (
     <ContactModalContext.Provider value={{ openModal }}>
@@ -126,7 +114,7 @@ export function ContactModalProvider({ children }: { children: React.ReactNode }
                         onClick={() => setSelectedLocation(key)}
                         className="text-left p-4 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20 transition-colors font-semibold text-white"
                       >
-                        {locationCalendars[key].label}
+                        {KIHON_LOCATIONS[key].label}
                       </button>
                     ))}
                   </div>
@@ -138,7 +126,7 @@ export function ContactModalProvider({ children }: { children: React.ReactNode }
                 <div className="px-6 pb-6">
                   <div className="flex items-center justify-between mb-4">
                     <p className="text-white/80 text-sm">
-                      Step 2: Which program are you interested in? ({locationCalendars[selectedLocation].label})
+                      Step 2: Which program are you interested in? ({KIHON_LOCATIONS[selectedLocation as LocationKey].label})
                     </p>
                     <button
                       onClick={() => setSelectedLocation("")}
@@ -166,7 +154,7 @@ export function ContactModalProvider({ children }: { children: React.ReactNode }
                 <div className="flex flex-col h-full">
                   <div className="px-6 pb-3 flex items-center justify-between">
                     <p className="text-white font-semibold">
-                      {locationCalendars[selectedLocation].label} — {availablePrograms.find(p => p.key === selectedProgram)?.label}
+                      {KIHON_LOCATIONS[selectedLocation as LocationKey].label} — {availablePrograms.find(p => p.key === selectedProgram)?.label}
                     </p>
                     <button
                       onClick={() => setSelectedProgram("")}
@@ -180,10 +168,21 @@ export function ContactModalProvider({ children }: { children: React.ReactNode }
                     width="100%"
                     height="400"
                     frameBorder="0"
-                    title={`Book a free trial at Kansai Karate Academy — ${locationCalendars[selectedLocation].label}`}
+                    title={`Book a free trial at Kansai Karate Academy — ${KIHON_LOCATIONS[selectedLocation as LocationKey].label}`}
                     className="w-full flex-1 bg-[#5B7DB1]"
                     style={{ minHeight: "400px" }}
                   />
+                  <p className="px-6 py-3 text-sm text-center text-white/70">
+                    Trouble loading the calendar?{" "}
+                    <a
+                      href={calendarUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline font-medium hover:text-white"
+                    >
+                      Open it in a new tab
+                    </a>
+                  </p>
                 </div>
               )}
             </div>

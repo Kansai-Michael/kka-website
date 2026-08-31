@@ -1,37 +1,67 @@
 import { NextRequest, NextResponse } from "next/server";
+import { LEAD_SOURCES, KIHON_LOCATIONS, type LocationKey } from "@/lib/kihon";
 
-// TODO: Set this environment variable in Vercel dashboard
-// NEXT_PUBLIC_N8N_WEBHOOK_URL=https://michael-kansai.app.n8n.cloud/webhook/kkgc-lead
-const N8N_WEBHOOK_URL = process.env.N8N_WEBHOOK_URL || "";
+const KIHON_API_URL = "https://app.kihonsoft.au/api/leads/inbound";
+
+// The API key is what tells Kihon which dojo a lead belongs to — there is no
+// location field in the request body. One key per dojo, server-side only.
+// Set these in the Vercel project settings (Production + Preview).
+const KEY_BY_LOCATION: Record<LocationKey, string | undefined> = {
+  "sumner-park": process.env.KIHON_KEY_SUMNER,
+  springfield: process.env.KIHON_KEY_SPRINGFIELD,
+  moggill: process.env.KIHON_KEY_MOGGILL,
+};
 
 export async function POST(req: NextRequest) {
-  const body = await req.json();
-  const { name, email, phone, program, message } = body;
+  let body;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+  }
 
-  if (!name || !email || !phone || !program) {
+  const { firstName, lastName, email, phone, location, program } = body ?? {};
+
+  // Kihon rejects a submission missing either email or phone, so require both here.
+  if (!firstName || !email || !phone || !location) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
   }
 
-  // Forward to n8n webhook
-  if (N8N_WEBHOOK_URL) {
-    try {
-      await fetch(N8N_WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          source: "kka-website",
-          name,
-          email,
-          phone,
-          program,
-          message: message || "",
-          submitted_at: new Date().toISOString(),
-        }),
-      });
-    } catch (err) {
-      console.error("Failed to send to n8n:", err);
-      // Don't fail the user-facing response if n8n is down
+  if (!(location in KIHON_LOCATIONS)) {
+    return NextResponse.json({ error: "Unknown location" }, { status: 400 });
+  }
+
+  const apiKey = KEY_BY_LOCATION[location as LocationKey];
+  if (!apiKey) {
+    console.error(`[kihon] no API key configured for location "${location}"`);
+    return NextResponse.json({ error: "Submission failed" }, { status: 500 });
+  }
+
+  try {
+    const res = await fetch(KIHON_API_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-API-Key": apiKey,
+      },
+      body: JSON.stringify({
+        email,
+        phone,
+        first_name: firstName,
+        last_name: lastName || "",
+        source: LEAD_SOURCES[program] ?? LEAD_SOURCES.general,
+      }),
+    });
+
+    // 201 = new lead, 200 = known email (a repeat enquiry, which Kihon notes
+    // rather than duplicating). Both are success.
+    if (!res.ok) {
+      console.error("[kihon] lead submit failed", res.status, await res.text());
+      return NextResponse.json({ error: "Submission failed" }, { status: 502 });
     }
+  } catch (err) {
+    console.error("[kihon] could not reach Kihon:", err);
+    return NextResponse.json({ error: "Submission failed" }, { status: 502 });
   }
 
   return NextResponse.json({ success: true });

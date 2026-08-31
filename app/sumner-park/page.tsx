@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import BookTrialButton from "@/components/BookTrialButton";
 import TimetableTable from "@/components/TimetableTable";
+import BookingCalendar from "@/components/BookingCalendar";
 import { sumnerPark } from "@/lib/timetables";
+import { bookingUrl } from "@/lib/kihon";
 
 const HERO_IMG = "/images/juniors.jpg";
 const BADGE_IMG = "/images/logo.png";
@@ -74,16 +76,10 @@ export default function SumnerParkPage() {
           <p className="text-white/70 text-sm mb-6">
             Select a day and time that suits you, then fill in your details to complete your booking.
           </p>
-          <div className="rounded-xl overflow-hidden border border-white/20">
-            <iframe
-              src="KIHON_SUMNERPARK_CALENDAR_URL"
-              width="100%"
-              height="700"
-              frameBorder="0"
-              title="Book your first class at Kansai Karate Academy — Sumner Park"
-              style={{ display: "block" }}
-            />
-          </div>
+          <BookingCalendar
+            url={bookingUrl("sumner-park")}
+            title="Book your first class at Kansai Karate Academy — Sumner Park"
+          />
         </div>
       </section>
 
