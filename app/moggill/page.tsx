@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import BookTrialButton from "@/components/BookTrialButton";
+import TimetableTable from "@/components/TimetableTable";
+import { moggill } from "@/lib/timetables";
 
 const HERO_IMG = "/images/adults2.jpg";
 const BADGE_IMG = "/images/logo.png";
@@ -8,14 +10,6 @@ export const metadata: Metadata = {
   title: "Moggill Dojo | Kansai Karate Academy — Mon & Wed Evenings",
   description: "Kansai Karate Academy at Moggill — classes Monday and Wednesday evenings at St Mark's Church, 3407 Moggill Road. Little Lions, Juniors, Teens and Adults.",
 };
-
-const moggillTimetable = [
-  { class: "Little Lions (5–7 yrs)", mon: "4:30–5:15pm", wed: "5:00–5:45pm" },
-  { class: "Juniors (White–Blue+2)", mon: "5:15–6:00pm", wed: "5:45–6:30pm" },
-  { class: "Junior (Purple and above)", mon: "6:00–6:45pm", wed: "6:30–7:15pm" },
-  { class: "Adults", mon: "6:00–6:45pm", wed: "7:15–8:00pm" },
-  { class: "Adult Advanced (Monthly Term 1&3 / Fortnightly Term 2&4)", mon: "—", wed: "8:00–8:30pm" },
-];
 
 export default function MoggillPage() {
   return (
@@ -69,27 +63,8 @@ export default function MoggillPage() {
       <section className="py-16 px-4 bg-white">
         <div className="max-w-4xl mx-auto">
           <h2 className="text-3xl font-bold text-[#003087] mb-2">Moggill Weekly Timetable</h2>
-          <p className="text-gray-500 text-sm mb-6">Classes run Monday and Wednesday evenings only.</p>
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-sm">
-              <thead>
-                <tr className="bg-[#003087] text-white">
-                  <th className="p-3 text-left min-w-[240px]">Class</th>
-                  <th className="p-3 text-left">Monday</th>
-                  <th className="p-3 text-left">Wednesday</th>
-                </tr>
-              </thead>
-              <tbody>
-                {moggillTimetable.map((row, i) => (
-                  <tr key={i} className={i % 2 === 0 ? "bg-gray-50" : "bg-white"}>
-                    <td className="p-3 font-medium text-[#003087]">{row.class}</td>
-                    <td className="p-3 text-gray-600">{row.mon}</td>
-                    <td className="p-3 text-gray-600">{row.wed}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <p className="text-gray-500 text-sm mb-6">Classes run Monday and Wednesday evenings only. Belt groupings differ between the two nights — please check the correct column for your class.</p>
+          <TimetableTable columns={moggill.columns} rows={moggill.rows} />
           <p className="mt-4 text-sm text-gray-500">* Timetable subject to change. Contact us for holiday schedules and term dates.</p>
         </div>
       </section>

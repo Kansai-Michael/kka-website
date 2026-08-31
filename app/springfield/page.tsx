@@ -1,23 +1,15 @@
 import type { Metadata } from "next";
 import BookTrialButton from "@/components/BookTrialButton";
+import TimetableTable from "@/components/TimetableTable";
+import { springfield } from "@/lib/timetables";
 
 const HERO_IMG = "/images/little-lions.jpg";
 const BADGE_IMG = "/images/logo.png";
 
 export const metadata: Metadata = {
   title: "Springfield Dojo | Kansai Karate Academy — Augustine Heights",
-  description: "Kansai Karate Academy Springfield (Augustine Heights). Full-time dojo with classes Monday to Saturday for Cubs, Little Lions, Juniors, Teens and Adults.",
+  description: "Kansai Karate Academy Springfield (Augustine Heights). Full-time dojo with classes Monday to Thursday plus Saturday for Cubs, Little Lions, Juniors, Teens and Adults.",
 };
-
-const springfieldTimetable = [
-  { class: "Cubs (3–4 yrs)", mon: "—", tue: "4:30–5:00pm", wed: "—", thu: "—", sat: "8:00–8:30am" },
-  { class: "Little Lions (5–7 yrs)", mon: "4:30–5:15pm", tue: "—", wed: "4:30–5:15pm", thu: "4:30–5:15pm", sat: "8:45–9:30am" },
-  { class: "Junior Beg/Nov (White–Orange)", mon: "5:30–6:15pm", tue: "5:15–6:00pm", wed: "5:30–6:15pm", thu: "5:30–6:15pm", sat: "9:45–10:30am" },
-  { class: "Junior Intermediate (Green–Blue)", mon: "6:30–7:15pm", tue: "5:15–6:00pm", wed: "6:30–7:15pm", thu: "6:30–7:15pm", sat: "9:45–10:30am" },
-  { class: "Junior Advanced (Purple–Black)", mon: "6:30–7:15pm", tue: "6:00–6:45pm", wed: "6:30–7:15pm", thu: "6:30–7:15pm", sat: "10:45–11:30am (Kata, Purple & above)" },
-  { class: "Adults (White–Blue)", mon: "7:15–8:00pm", tue: "—", wed: "7:15–8:00pm", thu: "—", sat: "10:45–11:30am (Kata, Purple & above)" },
-  { class: "Adults (Purple–Black)", mon: "7:15–8:00pm", tue: "—", wed: "7:15–8:00pm", thu: "6:30–7:15pm", sat: "10:45–11:30am (Kata, Purple & above)" },
-];
 
 export default function SpringfieldPage() {
   return (
@@ -71,32 +63,7 @@ export default function SpringfieldPage() {
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl font-bold text-[#003087] mb-2">Springfield Weekly Timetable</h2>
           <p className="text-gray-500 text-sm mb-6">Also known as Augustine Heights. No Friday classes at this location.</p>
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-sm">
-              <thead>
-                <tr className="bg-[#003087] text-white">
-                  <th className="p-3 text-left min-w-[200px]">Class</th>
-                  <th className="p-3 text-left">Monday</th>
-                  <th className="p-3 text-left">Tuesday</th>
-                  <th className="p-3 text-left">Wednesday</th>
-                  <th className="p-3 text-left">Thursday</th>
-                  <th className="p-3 text-left">Saturday</th>
-                </tr>
-              </thead>
-              <tbody>
-                {springfieldTimetable.map((row, i) => (
-                  <tr key={i} className={i % 2 === 0 ? "bg-gray-50" : "bg-white"}>
-                    <td className="p-3 font-medium text-[#003087]">{row.class}</td>
-                    <td className="p-3 text-gray-600">{row.mon}</td>
-                    <td className="p-3 text-gray-600">{row.tue}</td>
-                    <td className="p-3 text-gray-600">{row.wed}</td>
-                    <td className="p-3 text-gray-600">{row.thu}</td>
-                    <td className="p-3 text-gray-600">{row.sat}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <TimetableTable columns={springfield.columns} rows={springfield.rows} />
           <p className="mt-4 text-sm text-gray-500">* Timetable subject to change. Contact us for holiday schedules.</p>
         </div>
       </section>

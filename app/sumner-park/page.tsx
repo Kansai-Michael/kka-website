@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import BookTrialButton from "@/components/BookTrialButton";
+import TimetableTable from "@/components/TimetableTable";
+import { sumnerPark } from "@/lib/timetables";
 
 const HERO_IMG = "/images/juniors.jpg";
 const BADGE_IMG = "/images/logo.png";
@@ -8,17 +10,6 @@ export const metadata: Metadata = {
   title: "Sumner Park Dojo | Kansai Karate Academy — Brisbane HQ",
   description: "Kansai Karate Academy's headquarters at Sumner Park. Full-time dojo with classes Monday to Saturday for Cubs, Little Lions, Juniors, Teens and Adults.",
 };
-
-const sumnerParkTimetable = [
-  { class: "Cubs (3–4 yrs)", mon: "—", tue: "4:00–4:30pm", wed: "—", thu: "—", fri: "Extra Programs", sat: "8:15–8:45am" },
-  { class: "Little Lions (5–7 yrs)", mon: "4:00–4:45pm", tue: "—", wed: "4:00–4:45pm", thu: "4:00–4:45pm", fri: "Extra Programs", sat: "9:00–9:45am" },
-  { class: "Junior Beg/Nov (White–Orange)", mon: "5:00–5:45pm", tue: "4:45–5:30pm", wed: "5:00–5:45pm", thu: "4:45–5:30pm", fri: "Extra Programs", sat: "10:00–10:45am" },
-  { class: "Junior Intermediate (Green–Blue)", mon: "6:00–6:45pm", tue: "5:30–6:15pm", wed: "5:00–5:45pm", thu: "5:30–6:15pm", fri: "Extra Programs", sat: "11:00–11:45am" },
-  { class: "Junior Advanced (Purple–Black)", mon: "6:00–6:45pm", tue: "5:30–6:15pm", wed: "5:00–5:45pm", thu: "5:30–6:15pm", fri: "Extra Programs", sat: "11:00–11:45am" },
-  { class: "Adults Beg/Nov–Int (White–Blue)", mon: "7:00–7:45pm", tue: "6:30–7:15pm", wed: "7:00–7:45pm", thu: "6:30–7:15pm", fri: "Extra Programs", sat: "11:45am–12:30pm" },
-  { class: "Advanced Adults", mon: "7:00–7:45pm", tue: "7:15–8:15pm", wed: "7:00–7:45pm", thu: "7:15–8:15pm", fri: "Extra Programs", sat: "11:45am–12:30pm" },
-  { class: "Extra Programs", mon: "—", tue: "—", wed: "6:00–6:45pm Kata (Adult, Junior Int/Adv)", thu: "—", fri: "Sport Karate, Private Lessons, Personal Training", sat: "11:00am Fitness/HIIT Kickboxing" },
-];
 
 export default function SumnerParkPage() {
   return (
@@ -71,34 +62,7 @@ export default function SumnerParkPage() {
       <section className="py-16 px-4 bg-white">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl font-bold text-[#003087] mb-6">Sumner Park Weekly Timetable</h2>
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-sm">
-              <thead>
-                <tr className="bg-[#003087] text-white">
-                  <th className="p-3 text-left min-w-[180px]">Class</th>
-                  <th className="p-3 text-left">Monday</th>
-                  <th className="p-3 text-left">Tuesday</th>
-                  <th className="p-3 text-left">Wednesday</th>
-                  <th className="p-3 text-left">Thursday</th>
-                  <th className="p-3 text-left">Friday</th>
-                  <th className="p-3 text-left">Saturday</th>
-                </tr>
-              </thead>
-              <tbody>
-                {sumnerParkTimetable.map((row, i) => (
-                  <tr key={i} className={i % 2 === 0 ? "bg-gray-50" : "bg-white"}>
-                    <td className="p-3 font-medium text-[#003087]">{row.class}</td>
-                    <td className="p-3 text-gray-600">{row.mon}</td>
-                    <td className="p-3 text-gray-600">{row.tue}</td>
-                    <td className="p-3 text-gray-600">{row.wed}</td>
-                    <td className="p-3 text-gray-600">{row.thu}</td>
-                    <td className="p-3 text-gray-600">{row.fri}</td>
-                    <td className="p-3 text-gray-600">{row.sat}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <TimetableTable columns={sumnerPark.columns} rows={sumnerPark.rows} />
           <p className="mt-4 text-sm text-gray-500">* Timetable subject to change. Contact us for holiday schedules.</p>
         </div>
       </section>
