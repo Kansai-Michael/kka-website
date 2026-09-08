@@ -65,6 +65,13 @@ export default function SumnerParkPage() {
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl font-bold text-[#003087] mb-6">Sumner Park Weekly Timetable</h2>
           <TimetableTable columns={sumnerPark.columns} rows={sumnerPark.rows} />
+          {sumnerPark.notes && (
+            <ul className="mt-4 space-y-1 text-sm text-gray-500">
+              {sumnerPark.notes.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
+          )}
           <p className="mt-4 text-sm text-gray-500">* Timetable subject to change. Contact us for holiday schedules.</p>
         </div>
       </section>
@@ -111,7 +118,7 @@ export default function SumnerParkPage() {
             Part of the Kansai Karate Academy Family
           </h2>
           <p className="text-white/80 leading-relaxed mb-8">
-            Sumner Park is the home dojo of Kansai Karate Academy — founded here by Shihan Stephen Kelly in 1993. As the Academy headquarters, this location runs the full range of programs and Extra Programs including Sport Karate, private lessons and Fitness/HIIT Kickboxing. Join us and become part of a tradition over 30 years in the making.
+            Sumner Park is the home dojo of Kansai Karate Academy — founded here by Shihan Stephen Kelly in 1993. As the Academy headquarters, this location runs the full range of programs six days a week — from Cubs through to Adult Advanced, plus Kumite and Kata Skills classes, Black Belt Club, and a Saturday morning Fitness class. Join us and become part of a tradition over 30 years in the making.
           </p>
           <BookTrialButton className="inline-block border-2 border-white text-white font-bold px-10 py-4 hover:bg-white hover:text-[#5B7DB1] transition-colors uppercase tracking-widest text-sm">
             Book a Free Trial

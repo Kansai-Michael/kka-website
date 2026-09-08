@@ -33,9 +33,10 @@
 
 - Cubs (3–4 yrs) — Sumner Park, Springfield only
 - Little Lions (5–6 yrs) — all 3 locations
-- Juniors (7–12 yrs) — all 3 locations (3 levels: Beg/Nov, Intermediate, Advanced)
+- Juniors (7–12 yrs) — all 3 locations (2 levels: Beginners, Advanced)
 - Teens (13+) — all 3 locations
-- Adults — all 3 locations (2 levels: Beg/Nov–Int, Advanced)
+- Adults — all 3 locations (2 levels: Beginners, Advanced — single "Adults" class at Springfield)
+- Specialty classes (Sumner Park & Springfield, 2026 sheet): Kumite Skills, Kata Skills, All Ages, Black Belt Club (invitation only), Fitness (adults only)
 
 ## Key Booking Placeholders (to be replaced with real Kihon URLs)
 

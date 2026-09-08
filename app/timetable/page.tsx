@@ -30,6 +30,13 @@ export default function TimetablePage() {
               <h2 className="text-2xl font-bold text-[#003087] mb-1">{loc.name}</h2>
               <p className="text-gray-500 text-sm mb-6">{loc.address} — {loc.daySummary}</p>
               <TimetableTable columns={loc.columns} rows={loc.rows} />
+              {loc.notes && (
+                <ul className="mt-4 space-y-1 text-sm text-gray-500">
+                  {loc.notes.map((note) => (
+                    <li key={note}>{note}</li>
+                  ))}
+                </ul>
+              )}
             </div>
           ))}
 

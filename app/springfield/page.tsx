@@ -66,6 +66,13 @@ export default function SpringfieldPage() {
           <h2 className="text-3xl font-bold text-[#003087] mb-2">Springfield Weekly Timetable</h2>
           <p className="text-gray-500 text-sm mb-6">Also known as Augustine Heights. No Friday classes at this location.</p>
           <TimetableTable columns={springfield.columns} rows={springfield.rows} />
+          {springfield.notes && (
+            <ul className="mt-4 space-y-1 text-sm text-gray-500">
+              {springfield.notes.map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
+          )}
           <p className="mt-4 text-sm text-gray-500">* Timetable subject to change. Contact us for holiday schedules.</p>
         </div>
       </section>

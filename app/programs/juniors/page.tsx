@@ -38,8 +38,8 @@ export default function JuniorsPage() {
           body: "Kata, kumite, and conditioning. Students at this age can absorb real technique and start to develop their own karate style. They'll gain strength, flexibility, and coordination.",
         },
         {
-          title: "Three Levels: Beginner, Intermediate and Advanced",
-          body: "We run separate beginner, intermediate, and advanced classes for this age group at our Academy dojos, so nobody feels out of their depth and nobody is held back. Your child will be placed in the right class from day one.",
+          title: "Two Levels: Beginner and Advanced",
+          body: "We run separate beginner and advanced classes for this age group at our Academy dojos, so nobody feels out of their depth and nobody is held back. Your child will be placed in the right class from day one.",
         },
       ]}
       whyHeading="Why Kids Love Junior Classes"

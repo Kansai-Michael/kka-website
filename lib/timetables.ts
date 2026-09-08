@@ -1,5 +1,5 @@
 // Single source of truth for all class timetables.
-// Transcribed from the official 2025 Student Timetable sheets for each dojo.
+// Transcribed from the official 2026 Student Timetable sheets for each dojo.
 // Update here only — the location pages and /timetable both read from this file.
 
 export interface TimetableColumn {
@@ -18,6 +18,8 @@ export interface LocationTimetable {
   daySummary: string;
   columns: TimetableColumn[];
   rows: TimetableRow[];
+  /** Eligibility notes rendered beneath the table (e.g. Black Belt Club is invitation only). */
+  notes?: string[];
 }
 
 export const sumnerPark: LocationTimetable = {
@@ -34,14 +36,24 @@ export const sumnerPark: LocationTimetable = {
     { key: "sat", label: "Saturday" },
   ],
   rows: [
-    { class: "Cubs (3–4 yrs)", mon: "—", tue: "4:00–4:30pm", wed: "—", thu: "—", fri: "Extra Programs", sat: "8:15–8:45am" },
-    { class: "Little Lions (5–6 yrs)", mon: "4:00–4:45pm", tue: "—", wed: "4:00–4:45pm", thu: "4:00–4:45pm", fri: "Extra Programs", sat: "9:00–9:45am" },
-    { class: "Junior Beg/Nov (White–Orange)", mon: "5:00–5:45pm", tue: "4:45–5:30pm", wed: "5:00–5:45pm", thu: "4:45–5:30pm", fri: "Extra Programs", sat: "10:00–10:45am" },
-    { class: "Junior Intermediate (Green–Blue)", mon: "6:00–6:45pm", tue: "5:30–6:15pm", wed: "5:00–5:45pm", thu: "5:30–6:15pm", fri: "Extra Programs", sat: "11:00–11:45am" },
-    { class: "Junior Advanced (Purple–Black)", mon: "6:00–6:45pm", tue: "5:30–6:15pm", wed: "5:00–5:45pm", thu: "5:30–6:15pm", fri: "Extra Programs", sat: "11:00–11:45am" },
-    { class: "Adults Beg/Nov–Int (White–Blue)", mon: "7:00–7:45pm", tue: "6:30–7:15pm", wed: "7:00–7:45pm", thu: "6:30–7:15pm", fri: "Extra Programs", sat: "11:45am–12:30pm" },
-    { class: "Advanced Adults", mon: "7:00–7:45pm", tue: "7:15–8:15pm", wed: "7:00–7:45pm", thu: "7:15–8:15pm", fri: "Extra Programs", sat: "11:45am–12:30pm" },
-    { class: "Extra Programs", mon: "—", tue: "—", wed: "6:00–6:45pm Kata (Adult, Junior Int/Adv)", thu: "—", fri: "Sport Karate, Private Lessons, Personal Training", sat: "11:00am Fitness/HIIT Kickboxing" },
+    { class: "Cubs (3–4 yrs)", mon: "—", tue: "4:00–4:30pm", wed: "—", thu: "4:00–4:30pm", fri: "—", sat: "8:15–8:45am" },
+    { class: "Little Lions (5–6 yrs)", mon: "4:00–4:45pm", tue: "4:45–5:30pm", wed: "4:00–4:45pm", thu: "4:45–5:30pm", fri: "4:00–4:45pm", sat: "8:45–9:30am" },
+    { class: "Junior Beginners", mon: "4:45–5:30pm", tue: "5:30–6:15pm", wed: "4:45–5:30pm", thu: "5:30–6:15pm", fri: "4:45–5:30pm", sat: "9:30–10:15am" },
+    { class: "Junior Advanced", mon: "5:30–6:15pm", tue: "5:30–6:15pm", wed: "4:45–5:30pm", thu: "5:30–6:15pm", fri: "4:45–5:30pm", sat: "9:30–10:15am" },
+    { class: "Kumite Skills", mon: "6:15–7:00pm", tue: "—", wed: "—", thu: "—", fri: "—", sat: "—" },
+    { class: "Kata Skills", mon: "—", tue: "—", wed: "6:15–7:00pm", thu: "—", fri: "—", sat: "—" },
+    { class: "All Ages", mon: "—", tue: "6:15–7:00pm", wed: "—", thu: "6:15–7:00pm", fri: "—", sat: "—" },
+    { class: "Black Belt Club", mon: "—", tue: "—", wed: "5:30–6:15pm", thu: "—", fri: "—", sat: "10:15–11:00am" },
+    { class: "Fitness", mon: "—", tue: "—", wed: "—", thu: "—", fri: "—", sat: "10:15–11:00am" },
+    { class: "Adult Beginners", mon: "7:00–7:45pm", tue: "6:15–7:00pm", wed: "7:00–7:45pm", thu: "6:15–7:00pm", fri: "—", sat: "11:00–11:45am" },
+    { class: "Adult Advanced", mon: "7:00–7:45pm", tue: "7:00–7:45pm", wed: "7:00–7:45pm", thu: "7:00–7:45pm", fri: "—", sat: "11:00–11:45am" },
+  ],
+  notes: [
+    "Kumite Skills: all equipment required (leg pads, hand mitts & mouth guard). Available to all Adult students and Junior Purple Belt & above.",
+    "Kata Skills: available to all Adult students and Junior Purple Belt & above.",
+    "All Ages: available to all Adult students and all Junior students.",
+    "Black Belt Club: exclusive class — invitation only.",
+    "Fitness: available to Adult students only.",
   ],
 };
 
@@ -58,13 +70,19 @@ export const springfield: LocationTimetable = {
     { key: "sat", label: "Saturday" },
   ],
   rows: [
-    { class: "Cubs (3–4 yrs)", mon: "—", tue: "4:30–5:00pm", wed: "—", thu: "—", sat: "8:00–8:30am" },
-    { class: "Little Lions (5–6 yrs)", mon: "4:30–5:15pm", tue: "—", wed: "4:30–5:15pm", thu: "4:30–5:15pm", sat: "8:45–9:30am" },
-    { class: "Junior Beg/Nov (White–Orange)", mon: "5:30–6:15pm", tue: "5:15–6:00pm", wed: "5:30–6:15pm", thu: "5:30–6:15pm", sat: "9:45–10:30am" },
-    { class: "Junior Intermediate (Green–Blue)", mon: "6:30–7:15pm", tue: "5:15–6:00pm", wed: "6:30–7:15pm", thu: "6:30–7:15pm", sat: "9:45–10:30am" },
-    { class: "Junior Advanced (Purple–Black)", mon: "6:30–7:15pm", tue: "6:00–6:45pm", wed: "6:30–7:15pm", thu: "6:30–7:15pm", sat: "10:45–11:30am (Kata, Purple & above)" },
-    { class: "Adults (White–Blue)", mon: "7:15–8:00pm", tue: "—", wed: "7:15–8:00pm", thu: "—", sat: "10:45–11:30am (Kata, Purple & above)" },
-    { class: "Adults (Purple–Black)", mon: "7:15–8:00pm", tue: "—", wed: "7:15–8:00pm", thu: "6:30–7:15pm", sat: "10:45–11:30am (Kata, Purple & above)" },
+    { class: "Cubs (3–4 yrs)", mon: "—", tue: "4:30–5:00pm", wed: "—", thu: "4:30–5:00pm", sat: "8:00–8:30am" },
+    { class: "Little Lions (5–6 yrs)", mon: "4:30–5:15pm", tue: "5:00–5:45pm", wed: "4:30–5:15pm", thu: "5:00–5:45pm", sat: "8:45–9:30am" },
+    { class: "Junior Beginners", mon: "5:15–6:00pm", tue: "5:45–6:30pm", wed: "5:15–6:00pm", thu: "5:45–6:30pm", sat: "9:45–10:30am" },
+    { class: "Junior Advanced", mon: "6:00–6:45pm", tue: "5:45–6:30pm", wed: "5:15–6:00pm", thu: "5:45–6:30pm", sat: "9:45–10:30am" },
+    { class: "Kumite / Kata Skills", mon: "—", tue: "—", wed: "—", thu: "—", sat: "9:45–10:30am" },
+    { class: "All Ages", mon: "—", tue: "—", wed: "—", thu: "—", sat: "10:30–11:15am" },
+    { class: "Black Belt Club", mon: "—", tue: "—", wed: "6:00–6:45pm", thu: "—", sat: "11:15am–12:00pm" },
+    { class: "Adults", mon: "6:45–7:30pm", tue: "—", wed: "6:45–7:30pm", thu: "6:30–7:15pm", sat: "10:30–11:15am (All Ages)" },
+  ],
+  notes: [
+    "Kumite / Kata Skills: all equipment required for kumite (leg pads, hand mitts & mouth guard). Available to all Adult students and Junior Purple Belt & above.",
+    "All Ages: available to all Adult students and all Junior students.",
+    "Black Belt Club: exclusive class — invitation only.",
   ],
 };
 
