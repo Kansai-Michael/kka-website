@@ -4,6 +4,7 @@ import "./globals.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import ClientLayout from "@/components/ClientLayout";
+import AttributionTracker from "@/components/AttributionTracker";
 
 const oswald = Oswald({
   subsets: ["latin"],
@@ -93,6 +94,7 @@ export default function RootLayout({
           <Nav />
           <main className="flex-1">{children}</main>
           <Footer />
+          <AttributionTracker />
         </ClientLayout>
       </body>
     </html>

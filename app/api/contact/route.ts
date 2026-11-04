@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { LEAD_SOURCES, KIHON_LOCATIONS, type LocationKey } from "@/lib/kihon";
+import { sanitizeAttribution } from "@/lib/leadAttribution";
 
 const KIHON_API_URL = "https://app.kihonsoft.au/api/leads/inbound";
 
@@ -20,7 +21,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
 
-  const { firstName, lastName, email, phone, location, program } = body ?? {};
+  const { firstName, lastName, email, phone, location, program, attribution } = body ?? {};
+  const cleanAttribution = sanitizeAttribution(attribution);
 
   // Kihon rejects a submission missing either email or phone, so require both here.
   if (!firstName || !email || !phone || !location) {
@@ -50,6 +52,7 @@ export async function POST(req: NextRequest) {
         first_name: firstName,
         last_name: lastName || "",
         source: LEAD_SOURCES[program] ?? LEAD_SOURCES.general,
+        ...(cleanAttribution ? { attribution: cleanAttribution } : {}),
       }),
     });
 
