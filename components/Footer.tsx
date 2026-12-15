@@ -89,11 +89,6 @@ export default function Footer() {
                 Tarragindi
               </a>
             </li>
-            <li>
-              <a href="https://www.karateclayfield.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#FFB800] transition-colors">
-                Clayfield
-              </a>
-            </li>
           </ul>
         </div>
       </div>
